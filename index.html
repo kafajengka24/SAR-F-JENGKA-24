@@ -1547,7 +1547,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const kfo = kf.map(x => [x.id, kfl(x)]), gl = x => x.guru ? x.guru + ' (' + x.nama + ')' : x.nama + ' — belum ada guru', km = k.filter(x => x.program === 'Tusyen').map(x => [x.id, gl(x)]);
       const f = (x = {}) => [
         { k: 'nama', l: 'Nama Penuh', v: x.nama, r: 1 }, { k: 'tarikhLahir', l: 'Tarikh Lahir', t: 'date', v: x.tarikhLahir },
-        { k: 'idParent', l: 'Ibu Bapa/Penjaga', t: 'select', o: ps, v: x.idParent },
+        { k: 'idParent', l: 'Ibu Bapa/Penjaga (pilihan)', t: 'select', o: [['', '— Belum ada akaun ibu bapa —'], ...ps], v: x.idParent || '' },
         { k: 'kelasKafa', l: 'Kelas KAFA', t: 'select', o: [['', '—'], ...kfo], v: x.kelasKafa },
         { k: 'kelasMengaji', l: 'Kelas Tusyen (pilihan, kehadiran sahaja)', t: 'select', o: [['', '—'], ...km], v: x.kelasMengaji },
         { k: 'jantina', l: 'Jantina', t: 'select', o: [['', '—'], 'Lelaki', 'Perempuan'], v: x.jantina },
@@ -1555,10 +1555,18 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         { k: 'waris', l: 'Waris kecemasan', v: x.waris }, { k: 'telWaris', l: 'Telefon waris', v: x.telWaris },
         { k: 'kesihatan', l: 'Alahan / kesihatan', t: 'textarea', v: x.kesihatan }, { k: 'aktif', l: 'Status murid', t: 'select', o: [['Ya', 'Aktif'], ['Tidak', 'Tidak aktif'], ['Tamat', 'Tamat (telah tamat KAFA)']], v: x.aktif }
       ];
-      const sv = id => async o => { await call('stu.save', { ...o, id }); V.stu(); return true; };
+      const fg = (x = {}) => [ // guru kelas: betulkan butiran murid (kelas, ibu bapa & status diurus Pentadbir)
+        { t: 'note', l: 'Betulkan butiran murid kelas anda. Kelas, akaun ibu bapa dan status murid diurus oleh Pentadbir.' },
+        { k: 'nama', l: 'Nama Penuh', v: x.nama, r: 1 }, { k: 'tarikhLahir', l: 'Tarikh Lahir', t: 'date', v: x.tarikhLahir },
+        { k: 'jantina', l: 'Jantina', t: 'select', o: [['', '—'], 'Lelaki', 'Perempuan'], v: x.jantina },
+        { k: 'sekolah', l: 'Sekolah', v: x.sekolah }, { k: 'darjah', l: 'Darjah / tingkatan di sekolah', v: x.darjah },
+        { k: 'waris', l: 'Waris kecemasan', v: x.waris }, { k: 'telWaris', l: 'Telefon waris', v: x.telWaris },
+        { k: 'kesihatan', l: 'Alahan / kesihatan', t: 'textarea', v: x.kesihatan }
+      ];
+      const sv = id => async o => { await call('stu.save', { ...o, id }); Object.keys(C).forEach(q => delete C[q]); toast('Data murid disimpan'); V.stu(); return true; };
       const det = x => `<b>${esc(x.nama)}</b> (${esc(x.tarikhLahir)}, ${esc(x.jantina)})<br>Ibu bapa: ${esc(x.ibuBapa)} (${esc(x.hubungan)}) ${esc(x.telIbu || '')}<br>Sekolah: ${esc(x.sekolah)} — ${esc(x.darjah)}<br>Kelas Tusyen dipohon: <b>${esc(x.pilihan)}</b><br>Waris: ${esc(x.waris)} (${esc(x.telWaris)})<br>Kesihatan: ${esc(x.kesihatan || '-')}<br>Gambar: ${esc(x.gambar || '-')} • No. ID: ${esc(x.noID ? '******' + String(x.noID).slice(-4) : '-')}`;
       ACT.sa = () => form('Tambah Pelajar', f(), sv(''));
-      ACT.se = d => form('Sunting Pelajar', f(cur[d.i]), sv(cur[d.i].id));
+      ACT.se = d => form('Sunting Pelajar', (AD ? f : fg)(cur[d.i]), sv(cur[d.i].id));
       ACT.sl = d => { const x = cur[d.i]; form('Lulus Pendaftaran', [{ t: 'note', l: det(x) }, { k: 'kelasKafa', l: 'Kelas KAFA (dipohon ibu bapa; boleh ditukar)', t: 'select', o: kfo, v: x.kelasKafa }, { k: 'kelasMengaji', l: 'Kelas Tusyen (pilihan)', t: 'select', o: [['', '—'], ...km] }], async o => { await call('stu.approve', { id: x.id, lulus: true, ...o }); V.stu(); return true; }); };
       ACT.sx = d => { const x = cur[d.i]; form('Tolak Pendaftaran', [{ t: 'note', l: det(x) }, { k: 'sebab', l: 'Sebab penolakan (dihantar kepada ibu bapa)', t: 'textarea' }], async o => { await call('stu.approve', { id: x.id, lulus: false, sebab: o.sebab }); V.stu(); return true; }); };
       const np = r.filter(x => x.aktif === 'Menunggu').length;
@@ -1570,7 +1578,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const draw = () => {
         const q = norm($('#sq').value), fk = $('#sk').value, fs = AD ? $('#ss').value : '';
         cur = r.filter(x => (!q || norm(x.nama + ' ' + (x.noPel || '') + ' ' + x.ibuBapa + ' ' + ((kc[x.kelasMengaji] || {}).guru || '') + ' ' + ((kc[x.kelasUPKK] || {}).guru || '')).includes(q)) && (!fk || (fk === '-' ? !x.kelasKafa : x.kelasKafa === fk)) && (!fs || x.aktif === fs));
-        $('#st').innerHTML = tbl(cols, cur, AD ? (x, i) => x.aktif === 'Menunggu' ? `<button class="p" data-a="sl" data-i="${i}">Lulus</button><button class="d" data-a="sx" data-i="${i}">Tolak</button>` : x.aktif === 'Ditolak' ? '' : `<button data-a="se" data-i="${i}">Sunting</button><button data-a="sj" data-id="${x.id}">Sejarah</button>` : null) + `<p class="em">${cur.length} daripada ${r.length} murid</p>`;
+        $('#st').innerHTML = tbl(cols, cur, AD ? (x, i) => x.aktif === 'Menunggu' ? `<button class="p" data-a="sl" data-i="${i}">Lulus</button><button class="d" data-a="sx" data-i="${i}">Tolak</button>` : x.aktif === 'Ditolak' ? '' : `<button data-a="se" data-i="${i}">Sunting</button><button data-a="sj" data-id="${x.id}">Sejarah</button>` : (x, i) => `<button data-a="se" data-i="${i}">✏️ Sunting</button>`) + `<p class="em">${cur.length} daripada ${r.length} murid</p>`;
       };
       $('#sq').oninput = draw; $('#sk').onchange = draw; if (AD) $('#ss').onchange = draw; draw();
     };
