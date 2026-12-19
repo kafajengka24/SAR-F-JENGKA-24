@@ -1,5 +1,5 @@
 /* Service worker ringkas: membolehkan "Install app" di Android. Panggilan ke Apps Script TIDAK dicache. */
-const C = 'sarkafa-j24-v4', FAIL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './logo.png', './icon-180.png', './favicon.png'];
+const C = 'sarkafa-j24-v5', FAIL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './logo.png', './icon-180.png', './favicon.png', './naskh-400.woff2', './naskh-700.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FAIL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
