@@ -246,37 +246,16 @@
     #regNama{text-transform:uppercase}
     .sj{margin-bottom:12px}.sj .gs{margin:8px 0}
 
-    /* ===== Penambahan: dashboard yuran, SPBT, kedudukan, RPH A4 ===== */
+    /* ===== Penambahan: dashboard yuran, SPBT, kedudukan ===== */
     .dgrid3{grid-template-columns:repeat(3,1fr)}@media(max-width:560px){.dgrid3{grid-template-columns:1fr}}
     .dt em{display:block;font-style:normal;font-size:11px;color:#e7b3cb;margin-top:3px}.yh{margin:14px 0 0;color:#f2a3c4;font-size:12px;letter-spacing:2px}
     .sbt input[type=checkbox]{width:20px;height:20px}.sbt input[type=date]{width:auto;padding:5px}.sbc{display:flex;gap:4px;flex-wrap:wrap}.sbc .c{white-space:nowrap}
     .rk td,.rk th{text-align:center}.rk td:nth-child(2),.rk th:nth-child(2){text-align:left}.rk tr.gagal td{background:#fff4f4}.rk tfoot td{font-weight:700;background:#fbeaf1}
     .rkp{font-size:10.5px}.rkp th,.rkp td{padding:4px 5px;text-align:center}.rkp td:nth-child(2){text-align:left}
-    /* ===== RPH Sabah (Jawi) ===== */
+    /* Fon Jawi (kepala surat) */
     @font-face{font-family:'Naskh';src:url(naskh-400.woff2) format('woff2');font-weight:400;font-display:swap}
     @font-face{font-family:'Naskh';src:url(naskh-700.woff2) format('woff2');font-weight:700;font-display:swap}
-    .jw,[dir=rtl] input,[dir=rtl] textarea,input[dir=rtl],textarea[dir=rtl],.rsc span,.rak2{font-family:'Naskh','Traditional Arabic','Arial',sans-serif}
-    .jw{font-size:15px;line-height:1.75}.jw small{display:block;color:#7a5a6c;font-size:13px}
-    input[dir=rtl],textarea[dir=rtl]{font-size:16px;line-height:1.8}
-    .rdt{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}.rdt small{opacity:.75;margin-inline-start:4px;font-weight:400}
-    .rsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:6px 0}
-    .rsc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #f0d9e4;box-shadow:0 2px 8px rgba(122,35,80,.05)}
-    .rsc:hover{border-color:#e0a3bf}.rsc.on{border-color:#b83b6e;box-shadow:0 0 0 2px #f3c6da}
-    .rsc b{color:#3a1f33}.rsc span{font-size:16px;color:#7a2350}.rsc small{color:#7a5a6c}
-    .rak2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;border:1px solid #f0d9e4;border-radius:12px;padding:10px 14px;margin:6px 0 10px}
-    .rak2 legend{padding:0 6px;color:#7a2350;font-size:15px}.rak2 label{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;margin:0}.rak2 input{width:auto}
-    @media(max-width:560px){.rak2{grid-template-columns:1fr 1fr}}
-    .rpa{background:#fff;color:#000;font-family:'Naskh','Traditional Arabic','Arial',sans-serif;font-size:14px;line-height:1.7;text-align:right;letter-spacing:normal;text-transform:none}
-    .rpa .rph{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}.rpa .rph img{width:46px;height:46px;object-fit:contain}
-    .rpa .rph div{display:flex;flex-direction:column;align-items:center}.rpa .rph b{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.5px;direction:ltr}.rpa .rph span{font-size:21px;font-weight:700}
-    .rpa table.rpt4{width:100%;border-collapse:collapse;border:1.5px solid #000;margin:0}
-    .rpa .rpt4>tbody>tr>th,.rpa .rpt4>tbody>tr>td,.rpa .rpt4>tr>th,.rpa .rpt4>tr>td{border:1px solid #000;padding:6px 9px;vertical-align:middle;text-align:right;background:#fff;color:#000}
-    .rpa th.sd{width:78px;text-align:center!important;background:#f1f1f1!important;font-weight:700}.rpa th.sd b{display:block;font-size:13px;margin-top:4px}.rpa th.sd small{display:block;font-weight:400;font-size:11px;margin-top:4px}
-    .rpa th.lb{width:112px;text-align:center!important;font-weight:700}
-    .rpa table.rak{width:100%;border-collapse:collapse;margin:0}.rpa .rak td{border:1px solid #000;padding:3px 7px;font-size:13px;background:#fff}.rpa .rak td.tk{width:26px;text-align:center;font-weight:700}
-    .rpa .rcn{margin-top:4px;font-size:13px;color:#333}
-    .rpa .rpf{display:flex;justify-content:space-between;font:11px Arial,sans-serif;color:#666;margin-top:6px}
-    @media print{dialog.rpdlg{width:100%!important}.rpa{font-size:13.5px}}
+    .kpl .jw{font-family:'Naskh','Traditional Arabic','Arial',sans-serif}
     /* ===== Senarai Kedudukan Kelas: format cetakan A4 melintang (mengikut PDF rasmi) ===== */
     .rkx{text-align:left;letter-spacing:normal;text-transform:none;background:#fff;color:#1f2a37;font-family:Arial,Helvetica,sans-serif;font-size:12px;padding:6px 2px}
     .rkx .krt{border-top:4px solid #dba66c;border-bottom:2px solid #7a2350;padding:14px 0 10px;display:flex;align-items:center;gap:14px}
@@ -668,7 +647,7 @@
   <script>
   (() => {
     /* >>> TAMPAL URL WEB APP APPS SCRIPT ANDA DI SINI (berakhir dengan /exec) <<< */
-    const API_URL = 'https://script.google.com/macros/s/AKfycbz2joZ4brWW9LvjaboRnOXF0yeYfOY31Mj05T1G98o0WuV5g7sv5qWIYvjTz4Yso_wmag/exec'; // cth: https://script.google.com/macros/s/XXXX/exec
+    const API_URL = 'TAMPAL_URL_WEB_APP_DI_SINI'; // cth: https://script.google.com/macros/s/XXXX/exec
 
     /* Jika sedang berjalan di dalam Apps Script, jangan ganggu */
     if (window.google && google.script && google.script.run) return;
@@ -728,7 +707,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     const CH = {
       'Sudah Bayar': 'ok', 'Diluluskan': 'ok', 'Sudah Dibayar': 'ok', 'Hadir': 'ok',
       'Belum Bayar': 'no', 'Ditolak': 'no', 'Tidak Hadir': 'no', 'Ya': 'ok', 'Tidak': 'no', 'Tamat': 'ok', 'Separa': 'wa', 'Dibatalkan': 'no',
-      'Menunggu': 'wa', 'Menunggu Pengesahan': 'wa', 'Disahkan': 'ok', 'Selesai': 'ok', 'Diproses': 'wa', 'Menunggu Kelulusan': 'wa', 'Draf': 'wa', 'Cuti': 'wa', 'Lewat': 'wa', 'Dihantar': 'wa', 'Disemak': 'ok', 'Perlu Pembetulan': 'no'
+      'Menunggu': 'wa', 'Menunggu Pengesahan': 'wa', 'Disahkan': 'ok', 'Selesai': 'ok', 'Diproses': 'wa', 'Menunggu Kelulusan': 'wa', 'Draf': 'wa', 'Cuti': 'wa', 'Lewat': 'wa'
     };
     const chip = s => `<span class="c ${CH[s] || ''}">${esc(s)}</span>`;
     /* --- 2. Komunikasi Backend & Utility UI --- */
@@ -888,213 +867,6 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         Object.keys(C).forEach(x => delete C[x]); toast('Kenaikan kelas selesai');
       });
     });
-    /* ===== RPH Sabah: Bank RPH (Darjah 1-6) + RPH harian guru + semakan pentadbir ===== */
-    const RPH_DJ = [1, 2, 3, 4, 5, 6];
-    /* Senarai rasmi subjek KAFA Sabah mengikut darjah (semakan kelengkapan Bank RPH) */
-    const RPH_SUBJEK = {
-      1: ['Akhlak', 'Al-Quran Hafazan', 'Al-Quran Tilawah', 'Bahasa Arab', 'Feqah', 'Imlak', 'Jawi', 'Khat', 'Tauhid'],
-      2: ['Akhlak', 'Al-Quran Hafazan', 'Al-Quran Tilawah', 'Bahasa Arab', 'Feqah', 'Imlak', 'Jawi', 'Khat', 'Tauhid'],
-      3: ['Akhlak', 'Al-Quran Hafazan', 'Al-Quran Tilawah', 'Bahasa Arab', 'Feqah', 'Imlak', 'Jawi', 'Khat', 'Sirah', 'Tauhid'],
-      4: ['Akhlak', 'Al-Quran Hafazan', 'Al-Quran Tilawah', 'Bahasa Arab', 'Feqah', 'Hadis', 'Imlak', 'Khat', 'Sirah', 'Tafsir', 'Tajwid', 'Tauhid'],
-      5: ['Akhlak', 'Al-Quran Hafazan', 'Al-Quran Tilawah', 'Bahasa Arab', 'Hadis', 'Imlak', 'Khat', 'Sirah', 'Tafsir', 'Tajwid', 'Tauhid'],
-      6: ['Akhlak', 'Al-Quran Hafazan', 'Al-Quran Tilawah', 'Bahasa Arab', 'Feqah', 'Hadis', 'Imlak', 'Khat', 'Sirah', 'Tafsir', 'Tajwid', 'Tauhid']
-    };
-    const HARI_J = ['احد', 'اثنين', 'ثلاث', 'رابو', 'خميس', 'جومعة', 'سبتو'];
-    const AKT_STD = ['ڤمهمن/باچاءن', 'ڤرينچيڠن', 'ميبوت', 'لاتيه توبي/اولڠن', 'سومبڠ سارن', 'ممباچ', 'حفظن', 'تونجوق چارا', 'منوليس', 'تلقي مشافهة', 'سوال جواب', 'لاين٢ :'];
-    /* Pembaca fail .docx RPH Sabah (format A: jadual harian; format B: indeks + jadual mingguan) */
-    const rphBaca = (xml, namaFail) => {
-      const N = s => String(s || '').replace(/[کڪ]/g, 'ك').replace(/[یى]/g, 'ي').replace(/[\u064B-\u0652\u0670]/g, '').replace(/\s+/g, ' ').trim();
-      const kids = (el, nm) => { const o = []; for (let c = el.firstChild; c; c = c.nextSibling) if (c.nodeName === nm) o.push(c); return o; };
-      const teks = el => {
-        const out = [];
-        const jalan = e => { for (let c = e.firstChild; c; c = c.nextSibling) { if (c.nodeName === 'w:tbl') continue; if (c.nodeName === 'w:p') { let t = ''; const r = x => { for (let d = x.firstChild; d; d = d.nextSibling) { if (d.nodeName === 'w:t') t += d.textContent; else if (d.nodeName === 'w:tab') t += ' '; else if (d.nodeName === 'w:br') t += '\n'; else if (d.firstChild) r(d); } }; r(c); out.push(t); } else if (c.firstChild && c.nodeName !== 'w:tcPr') jalan(c); } };
-        jalan(el); return out.join('\n').split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
-      };
-      const doc = new DOMParser().parseFromString(xml, 'text/xml'), body = doc.getElementsByTagName('w:body')[0];
-      if (!body) throw new Error('Fail Word tidak sah');
-      const sel = tc => ({ l: teks(tc), nest: kids(tc, 'w:tbl')[0] || null });
-      const jadual = tb => ({ bidi: kids(kids(tb, 'w:tblPr')[0] || tb, 'w:bidiVisual').length > 0, rows: kids(tb, 'w:tr').map(tr => kids(tr, 'w:tc').map(sel)) });
-      const SISI = /^(كلس|ماس|مسا|هاري|تاريخ|تاهون|ولسن|اولسن|مڠݢو|هيڠݢ|[.\s_\/\-–\d٠-٩]*$)/;
-      const LBL = [['isi', /^ايسي/], ['std', /^ستندرد/], ['obj', /^اوبجي/], ['akt', /^قاعد/], ['ref', /^رفلي/], ['sah', /^(دسي|تاريخ :|دسيمق)/]];
-      const lbl = l => { const t = N(l[0] || ''); const x = LBL.find(z => z[1].test(t)); return x ? x[0] : null; };
-      const centang = t => /^[\/✓√✔xX×]$/.test(String(t).trim());
-      const aktiviti = (cells, bidi) => {
-        const c = cells.map(x => (x.l.join(' ') || '').trim()), o = [];
-        c.forEach((t, i) => { if (!t || centang(t)) return; const j = bidi ? i + 1 : i - 1; const tk = j >= 0 && j < c.length && (c[j] === '' || centang(c[j])) ? centang(c[j]) : false; o.push([t, tk ? 1 : 0]); });
-        return bidi ? o : o.reverse();
-      };
-      const hasil = []; let subjekJawi = '';
-      kids(body, 'w:tbl').map(jadual).forEach(tb => {
-        const semua = tb.rows.flat().map(c => N(c.l.join(' ')));
-        if (!semua.some(t => t.includes('تاجوق ڤلاجرن')) || !semua.some(t => /^ايسي/.test(t))) return;
-        const r = { subjekJawi: '', tajuk: '', subtopik: '', isi: [], standard: [], objektif: [], aktiviti: [], minggu: '' };
-        let cur = null;
-        tb.rows.forEach(row => {
-          const flat = row.map(c => c.l.join('\n'));
-          const iMp = flat.findIndex(t => N(t).startsWith('مات ڤلاجرن')), iTj = flat.findIndex(t => N(t).startsWith('تاجوق ڤلاجرن'));
-          row.forEach(c => { const t = N(c.l.join(' ')); if (!r.minggu && /^(هاري|مڠݢو)\s*[\d٠-٩]/.test(t)) r.minggu = c.l.filter(x => !/^[.\s_\/]*$/.test(x) && !/^هاري\s*:/.test(N(x))).slice(0, 3).join(' • ').replace(/\s*•\s*__.*$/, ''); });
-          if (iMp >= 0) r.subjekJawi = flat[iMp].split(':').slice(1).join(':').trim();
-          if (iTj >= 0) { const ln = row[iTj].l.join('\n').replace(/^[^:]*:\s*/, '').split('\n'); r.tajuk = ln[0].trim(); r.subtopik = ln.slice(1).join(' ').trim(); cur = null; return; }
-          if (iMp >= 0) return;
-          const iL = row.findIndex(c => lbl(c.l));
-          if (iL >= 0) cur = lbl(row[iL].l);
-          if (!cur || cur === 'ref' || cur === 'sah') return;
-          const bukanSisi = (c, i) => i !== iL && !(c.l.length && SISI.test(N(c.l[0])) && !c.nest);
-          if (cur === 'akt') {
-            const n = row.find(c => c.nest);
-            if (n) { const nt = jadual(n.nest); nt.rows.forEach(nr => r.aktiviti.push(...aktiviti(nr, nt.bidi))); }
-            else r.aktiviti.push(...aktiviti(row.filter((c, i) => i !== iL && !(c.l.length && SISI.test(N(c.l[0])) && N(c.l[0]).length > 1 && !centang(c.l[0]))), tb.bidi));
-            return;
-          }
-          const k = { isi: 'isi', std: 'standard', obj: 'objektif' }[cur];
-          row.filter((c, i) => bukanSisi(c, i) && (c.l.length || c.nest)).flatMap(c => c.l).filter(x => !/^[.\s_\/]*$/.test(x)).forEach(x => r[k].push(x));
-        });
-        ['isi', 'standard', 'objektif'].forEach(k => { r[k] = r[k].filter((x, i, a) => a.indexOf(x) === i); });
-        const seen = new Set(); r.aktiviti = r.aktiviti.filter(a => { const k = N(a[0]); if (seen.has(k)) return false; seen.add(k); return true; });
-        if (r.subjekJawi) subjekJawi = r.subjekJawi;
-        hasil.push(r);
-      });
-      hasil.forEach((r, i) => { r.bil = i + 1; if (!r.subjekJawi) r.subjekJawi = subjekJawi; });
-      const nm = String(namaFail || '').replace(/\.docx$/i, '');
-      const dj = (nm.match(/(?:tahun|darjah)[\s_-]*(\d)/i) || [])[1] || '';
-      const subjek0 = nm.replace(/^RPH[\s_-]*/i, '').replace(/[\s_-]*(tahun|darjah)[\s_-]*\d.*$/i, '').replace(/_+/g, ' ').trim();
-      const subjek = /tilawah/i.test(subjek0) && /qur/i.test(subjek0) ? 'Al-Quran Tilawah' : /hafaz/i.test(subjek0) && /qur/i.test(subjek0) ? 'Al-Quran Hafazan' : /^(fiqh|fekah|feqah)$/i.test(subjek0) ? 'Feqah' : subjek0; // nama subjek seragam bagi semua darjah
-      return { darjah: dj, subjek, subjekJawi, rph: hasil };
-    };
-    const bacaDocx = async f => {
-      await lib(CDN + 'jszip/3.10.1/jszip.min.js', 'JSZip');
-      const z = await JSZip.loadAsync(await f.arrayBuffer()), d = z.file('word/document.xml');
-      if (!d) throw new Error(f.name + ': bukan fail Word (.docx)');
-      return rphBaca(await d.async('string'), f.name);
-    };
-    /* Cetakan A4 RPH (Jawi, kanan-ke-kiri) mengikut format RPH Sabah */
-    const rphA4 = (o, kosong) => {
-      const L = a => (a || []).map(x => `<div>${esc(x)}</div>`).join(''), ak = (o.aktiviti && o.aktiviti.length ? o.aktiviti : AKT_STD.map(x => [x, 0]));
-      const rows = []; for (let i = 0; i < ak.length; i += 3) rows.push(ak.slice(i, i + 3));
-      const dt = o.tarikh ? new Date(o.tarikh + 'T00:00:00') : null, hari = dt ? HARI_J[dt.getDay()] : '', tk = o.tarikh ? fd2(o.tarikh) : '__/__/____';
-      const n = v => v === '' || v == null ? '______' : esc(v), sah = o.status === 'Disemak';
-      return `<div class="rpa" dir="rtl">
-        <div class="rph"><img src="${IMG.logo}" alt=""><div><b>${esc(T.cfg.penuh || T.cfg.org || '')}</b><span>رانچڠن ڤڠاجرن هارين</span></div></div>
-        <table class="rpt4">
-          <tr><th rowspan="3" class="sd">كلس<br><b>${esc(o.kelas || ('تاهون ' + (o.darjah || '')))}</b></th><td colspan="2"><b>مات ڤلاجرن :</b> ${esc(o.subjekJawi || o.subjek || '')}</td></tr>
-          <tr><td colspan="2"><b>تاجوق ڤلاجرن :</b> ${esc(o.tajuk || '')}${o.subtopik ? `<div>${esc(o.subtopik)}</div>` : ''}</td></tr>
-          <tr><th class="lb">ايسي ڤلاجرن</th><td>${L(o.isi)}</td></tr>
-          <tr><th rowspan="2" class="sd">ماس<br><b dir="ltr">${esc(o.masa || '.........')}</b></th><th class="lb">ستندرد ڤمبلاجرن</th><td>${L(o.standard)}</td></tr>
-          <tr><th class="lb">اوبجيكتيف ڤمبلاجرن</th><td>${L(o.objektif)}</td></tr>
-          <tr><th rowspan="2" class="sd">هاري ${esc(hari)}<br><span dir="ltr">${esc(tk)}</span>${o.minggu ? `<small>${esc(o.minggu)}</small>` : ''}</th><th class="lb">قاعدة/اكتيۏيتي ڤڠاجرن &amp; ڤمبلاجرن</th>
-            <td><table class="rak">${rows.map(r => `<tr>${r.map(a => `<td>${esc(a[0])}</td><td class="tk">${a[1] && !kosong ? '✓' : (a[1] ? '/' : '')}</td>`).join('')}</tr>`).join('')}</table></td></tr>
-          <tr><th class="lb">رفليكسي</th><td><div><b dir="ltr">${n(o.kuasai)}</b> اورڠ مورید مڠواسأي اوبجيكتيف ڤمبلاجرن دان دبري لاتيهن ڤڠاياءن/ڤڠوكوهن</div><div><b dir="ltr">${n(o.tidakKuasai)}</b> اورڠ مورید تيدق مڠواسأي اوبجيكتيف ڤمبلاجرن دان دبري لاتيهن ڤمولیهن</div>${o.catatan ? `<div class="rcn">${esc(o.catatan)}</div>` : ''}</td></tr>
-          <tr><th rowspan="2" class="sd">ولسن<br>ڤنتدبير</th><td colspan="2"><b>دسيمق اوليه :</b> ${sah ? esc(o.semakOleh || '') : ''}${o.ulasan ? `<div class="rcn">${esc(o.ulasan)}</div>` : ''}</td></tr>
-          <tr><td colspan="2"><b>تاريخ :</b> <span dir="ltr">${sah ? esc(fd2(o.semakTarikh)) : ''}</span></td></tr>
-        </table>
-        <div class="rpf" dir="ltr"><span>${o.guru ? 'Guru: ' + esc(o.guru) + ' • ' : ''}${esc(o.subjek || '')} • Darjah ${esc(o.darjah || '')}${o.bil ? ' • RPH ' + o.bil : ''}</span><span>${o.status ? esc(o.status) : 'Bank RPH Sabah'}</span></div>
-      </div>`;
-    };
-    const rphCetak = (o, kosong) => {
-      info('', rphA4(o, kosong) + '<div class="bt noprint"><button class="p" id="rpp">🖨 Cetak / Simpan PDF</button></div>', 1);
-      $('#dlg').classList.add('rpdlg');
-      $('#rpp').onclick = () => { const st = document.createElement('style'); st.textContent = '@page{size:A4 portrait;margin:10mm 12mm}'; document.head.appendChild(st); addEventListener('afterprint', () => st.remove(), { once: true }); print(); };
-    };
-    /* --- Bank RPH --- */
-    V.rphb = async () => {
-      const AD = T.u.peranan === 'Pentadbir', dj = T.rdj || 1, rk = await D('rphb.ringkas'), sb = rk.filter(x => x.darjah === dj);
-      $('#main').innerHTML = `<div class="bar"><h2>Bank RPH Sabah</h2>${AD ? '<button class="p" data-a="rpi">⬆ Import Fail RPH (.docx)</button>' : ''}</div>
-        <p class="nt">Rancangan Pengajaran Harian (RPH) Sabah bagi <b>Darjah 1 hingga 6</b>. ${AD ? 'Muat naik fail Word RPH (boleh pilih banyak fail sekali gus). Sistem membaca setiap RPH secara automatik.' : 'Pilih RPH dan tekan <b>Guna</b> untuk menyediakan RPH harian anda.'}</p>
-        <div class="rdt">${RPH_DJ.map(d => `<button data-a="rpd" data-d="${d}" class="${d === dj ? 'p' : ''}">Darjah ${d} <small>${rk.filter(x => x.darjah === d).reduce((a, x) => a + x.n, 0)}</small>${RPH_SUBJEK[d].every(n => rk.some(x => x.darjah === d && x.subjek === n)) ? ' ✅' : ''}</button>`).join('')}</div>
-        ${(() => { const wajib = RPH_SUBJEK[dj], ada = wajib.filter(n => sb.some(x => x.subjek === n)), tiada = wajib.filter(n => !ada.includes(n)), lain = sb.filter(x => !wajib.includes(x.subjek));
-          return `<p class="nt">📚 Subjek Darjah ${dj}: <b>${ada.length} / ${wajib.length}</b> ada dalam bank${tiada.length ? ' • Belum diimport: ' + tiada.map(n => `<span class="c no">${esc(n)}</span>`).join(' ') : ' • <span class="c ok">Lengkap</span>'}${lain.length ? ' • Di luar senarai rasmi: ' + lain.map(x => `<span class="c wa">${esc(x.subjek)}</span>`).join(' ') : ''}</p>`; })()}
-        ${sb.length ? `<div class="rsg">${sb.map((x, i) => `<button class="rsc${x.subjek === T.rsb ? ' on' : ''}" data-a="rps" data-i="${i}"><b>${esc(x.subjek)}</b><span dir="rtl">${esc(x.subjekJawi || '')}</span><small>${x.n} RPH</small></button>`).join('')}</div><div id="rpo"></div>`
-          : `<div class="em"><p>Belum ada RPH bagi Darjah ${dj}.${AD ? '<br>Tekan <b>⬆ Import Fail RPH</b> untuk memuat naik.' : '<br>Sila hubungi pentadbir.'}</p></div>`}`;
-      ACT.rpd = d => { T.rdj = +d.d; T.rsb = ''; V.rphb(); };
-      ACT.rps = d => { T.rsb = sb[d.i].subjek; document.querySelectorAll('.rsc').forEach((b, i) => b.classList.toggle('on', i === +d.i)); senarai(); };
-      let L = [];
-      const senarai = () => go(async () => {
-        const x = sb.find(s => s.subjek === T.rsb); if (!x) return;
-        L = await D('rphb.list', { darjah: dj, subjek: x.subjek });
-        $('#rpo').innerHTML = `<div class="bar" style="margin-top:14px"><h3 style="margin:0">${esc(x.subjek)} • Darjah ${dj} <small>(${L.length} RPH${x.fail ? ' • ' + esc(x.fail) : ''})</small></h3>${AD ? `<button class="d" data-a="rpx">🗑 Padam ${esc(x.subjek)} D${dj}</button>` : ''}</div>`
-          + tbl([['bil', 'Bil'], ['minggu', 'Minggu / Hari', r => `<span dir="rtl">${esc(r.minggu || '-')}</span>`], ['tajuk', 'Tajuk', r => `<div dir="rtl" class="jw">${esc(r.tajuk)}${r.subtopik ? `<small>${esc(r.subtopik)}</small>` : ''}</div>`]], L,
-            (r, i) => `<button data-a="rpv" data-i="${i}">👁 Lihat</button>${AD ? ` <button data-a="rpe" data-i="${i}">✏️ Sunting</button>` : ` <button class="p" data-a="rpu" data-i="${i}">➕ Guna</button>`}`);
-      });
-      ACT.rpv = d => rphCetak(Object.assign({ darjah: dj }, L[d.i]), 1);
-      ACT.rpu = d => rphEdit(Object.assign({}, L[d.i], { id: '', bankId: L[d.i].id, tarikh: td(), kelas: '', masa: '', kuasai: '', tidakKuasai: '', catatan: '', aktiviti: (L[d.i].aktiviti || []).map(a => [a[0], a[1]]) }));
-      ACT.rpe = d => { const r = L[d.i]; form('Sunting Bank RPH — ' + esc(r.subjek) + ' #' + r.bil, [
-        { k: 'minggu', l: 'Minggu / Hari', v: r.minggu }, { k: 'tajuk', l: 'Tajuk', v: r.tajuk }, { k: 'subtopik', l: 'Subtopik', v: r.subtopik },
-        { k: 'isi', l: 'Isi pelajaran (satu baris setiap isi)', t: 'textarea', v: r.isi.join('\n') }, { k: 'standard', l: 'Standard pembelajaran', t: 'textarea', v: r.standard.join('\n') }, { k: 'objektif', l: 'Objektif pembelajaran', t: 'textarea', v: r.objektif.join('\n') }],
-        async o => { await call('rphb.save', Object.assign({ id: r.id, aktiviti: r.aktiviti }, o)); delete C[ck('rphb.list', { darjah: dj, subjek: r.subjek })]; toast('Disimpan'); senarai(); return true; });
-        document.querySelectorAll('#f input,#f textarea').forEach(e => e.dir = 'rtl'); };
-      ACT.rpx = () => { const x = sb.find(s => s.subjek === T.rsb); if (!x || !confirm('Padam semua ' + x.n + ' RPH ' + x.subjek + ' Darjah ' + dj + '?')) return; go(async () => { await call('rphb.del', { darjah: dj, subjek: x.subjek }); Object.keys(C).forEach(k => /rphb/.test(k) && delete C[k]); T.rsb = ''; toast('Dipadam'); V.rphb(); }); };
-      ACT.rpi = () => {
-        let F = [];
-        info('Import Fail RPH Sabah', `<p class="nt">Pilih satu atau lebih fail <b>Word (.docx)</b> RPH. Darjah dan subjek dikesan daripada nama fail (cth. <b>RPH_Akhlak_Tahun1.docx</b>). Semak dan betulkan sebelum import.</p>
-          <input type="file" id="rpf" accept=".docx" multiple><div id="rpq"></div>`, 1);
-        $('#rpf').onchange = e => go(async () => {
-          F = [];
-          for (const f of e.target.files) { try { const r = await bacaDocx(f); F.push(Object.assign(r, { fail: f.name, darjah: r.darjah || dj, ok: r.rph.length > 0 })); } catch (x) { F.push({ fail: f.name, darjah: dj, subjek: '', rph: [], ok: false, ralat: x.message }); } }
-          const ada = new Set(rk.map(x => x.darjah + '|' + x.subjek));
-          $('#rpq').innerHTML = `<div class="tw"><table><thead><tr><th>Fail</th><th>Darjah</th><th>Subjek</th><th>Jawi</th><th>RPH</th><th>Semakan</th></tr></thead><tbody>${F.map((f, i) => `<tr><td><small>${esc(f.fail)}</small></td><td><select data-q="${i}" data-k="darjah">${opt(RPH_DJ, +f.darjah)}</select></td><td><input data-q="${i}" data-k="subjek" value="${esc(f.subjek)}" style="min-width:140px"></td><td dir="rtl">${esc(f.subjekJawi || '')}</td><td><b>${f.rph.length}</b></td><td>${f.ok ? (ada.has(f.darjah + '|' + f.subjek) ? '<span class="c wa">Sudah ada — akan diganti</span>' : '<span class="c ok">Sah</span>') : `<span class="c no">${esc(f.ralat || 'Tiada RPH dikesan')}</span>`}</td></tr>`).join('')}</tbody></table></div>
-            <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="rpg" checked style="width:auto"> Ganti RPH sedia ada bagi darjah &amp; subjek yang sama</label>
-            <button class="p" id="rpgo">Import ${F.filter(f => f.ok).length} fail (${F.reduce((a, f) => a + (f.ok ? f.rph.length : 0), 0)} RPH)</button><div id="rpr"></div>`;
-          document.querySelectorAll('[data-q]').forEach(el => el.onchange = () => { F[el.dataset.q][el.dataset.k] = el.value.trim(); });
-          $('#rpgo').onclick = () => go(async () => {
-            const ok = F.filter(f => f.ok && f.subjek); if (!ok.length) return toast('Tiada fail sah untuk diimport', 1);
-            $('#rpgo').disabled = true; let n = 0;
-            for (const [i, f] of ok.entries()) { $('#rpr').innerHTML = `<p class="nt">Mengimport ${i + 1}/${ok.length}: ${esc(f.subjek)}…</p>`; n += await call('rphb.import', { darjah: +f.darjah, subjek: f.subjek, subjekJawi: f.subjekJawi, fail: f.fail, ganti: $('#rpg').checked, rph: f.rph }); }
-            Object.keys(C).forEach(k => /rphb/.test(k) && delete C[k]);
-            $('#dlg').close(); toast('✅ ' + n + ' RPH daripada ' + ok.length + ' fail berjaya diimport'); T.rdj = +ok[0].darjah; V.rphb();
-          });
-        });
-      };
-      if (T.rsb && sb.some(s => s.subjek === T.rsb)) senarai();
-    };
-    /* --- Borang RPH guru (daripada bank atau kosong) --- */
-    const rphEdit = async o => {
-      const kf = await D('kafa.list'), dt = new Date((o.tarikh || td()) + 'T00:00:00');
-      const d = $('#dlg'); d.className = 'wide';
-      d.innerHTML = `<form id="rf"><h3>${o.id ? 'Sunting' : 'Sediakan'} RPH — ${esc(o.subjek || '')} Darjah ${esc(o.darjah || '')}</h3>
-        ${o.status === 'Perlu Pembetulan' && o.ulasan ? `<p class="nota">↩ Ulasan pentadbir: ${esc(o.ulasan)}</p>` : ''}
-        <div class="row"><label>Kelas<select name="kelas">${opt([['', '— Pilih kelas —'], ...kf.map(k => [kfl(k), kfl(k)]), ['Lain-lain', 'Lain-lain']], o.kelas)}</select></label>
-          <label>Tarikh<input type="date" name="tarikh" value="${esc(o.tarikh || td())}" required></label><label>Masa<input name="masa" value="${esc(o.masa || '')}" placeholder="cth. 2.30 – 3.30"></label></div>
-        <label>Minggu / Hari<input name="minggu" dir="rtl" value="${esc(o.minggu || '')}"></label>
-        <label>Tajuk pelajaran<input name="tajuk" dir="rtl" value="${esc(o.tajuk || '')}" required></label>
-        <label>Subtopik<input name="subtopik" dir="rtl" value="${esc(o.subtopik || '')}"></label>
-        <label>Isi pelajaran<textarea name="isi" dir="rtl" rows="4">${esc((o.isi || []).join('\n'))}</textarea></label>
-        <label>Standard pembelajaran<textarea name="standard" dir="rtl" rows="3">${esc((o.standard || []).join('\n'))}</textarea></label>
-        <label>Objektif pembelajaran<textarea name="objektif" dir="rtl" rows="3">${esc((o.objektif || []).join('\n'))}</textarea></label>
-        <fieldset class="rak2" dir="rtl"><legend>قاعدة/اكتيۏيتي ڤڠاجرن &amp; ڤمبلاجرن</legend>${(o.aktiviti && o.aktiviti.length ? o.aktiviti : AKT_STD.map(x => [x, 0])).map((a, i) => `<label><input type="checkbox" data-ak="${i}" ${a[1] ? 'checked' : ''}> ${esc(a[0])}</label>`).join('')}</fieldset>
-        <div class="row"><label>Murid menguasai objektif<input type="number" min="0" name="kuasai" value="${esc(o.kuasai)}"></label><label>Murid belum menguasai<input type="number" min="0" name="tidakKuasai" value="${esc(o.tidakKuasai)}"></label></div>
-        <label>Catatan / refleksi tambahan<textarea name="catatan" rows="2">${esc(o.catatan || '')}</textarea></label>
-        <div class="bt"><button type="button" id="fc">Batal</button><button type="button" id="rfc">👁 Pratonton</button><button type="submit" data-h="0">💾 Simpan Draf</button><button class="p" type="submit" data-h="1">📤 Hantar kepada Pentadbir</button></div></form>`;
-      if (!d.open) d.showModal();
-      const ak = o.aktiviti && o.aktiviti.length ? o.aktiviti : AKT_STD.map(x => [x, 0]);
-      const baca = () => { const f = $('#rf').elements, v = k => f[k].value; return Object.assign({}, o, { kelas: v('kelas'), tarikh: v('tarikh'), masa: v('masa'), minggu: v('minggu'), tajuk: v('tajuk'), subtopik: v('subtopik'), isi: v('isi').split('\n'), standard: v('standard').split('\n'), objektif: v('objektif').split('\n'), kuasai: v('kuasai'), tidakKuasai: v('tidakKuasai'), catatan: v('catatan'), aktiviti: ak.map((a, i) => [a[0], document.querySelector(`[data-ak="${i}"]`).checked ? 1 : 0]) }); };
-      $('#fc').onclick = () => d.close();
-      $('#rfc').onclick = () => { const x = baca(); rphCetak(x); $('#fc').textContent = 'Kembali ke borang'; $('#fc').onclick = () => rphEdit(x); };
-      let hantar = 0; d.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { hantar = +b.dataset.h; });
-      $('#rf').onsubmit = e => { e.preventDefault(); const x = baca(); if (hantar && !confirm('Hantar RPH ini kepada pentadbir untuk disemak?')) return;
-        go(async () => { await call('rph.save', { id: x.id, bankId: x.bankId, kelas: x.kelas, darjah: x.darjah, subjek: x.subjek, subjekJawi: x.subjekJawi, tarikh: x.tarikh, masa: x.masa, minggu: x.minggu, tajuk: x.tajuk, subtopik: x.subtopik, isi: x.isi, standard: x.standard, objektif: x.objektif, aktiviti: x.aktiviti, kuasai: x.kuasai, tidakKuasai: x.tidakKuasai, catatan: x.catatan, hantar: !!hantar });
-          Object.keys(C).forEach(k => /rph\.list/.test(k) && delete C[k]); d.close(); toast(hantar ? 'RPH dihantar kepada pentadbir' : 'Draf RPH disimpan'); T.v = 'rphg'; show('rphg'); }); };
-    };
-    /* --- RPH Saya (guru) & Semakan RPH (pentadbir) --- */
-    const rphSenarai = async AD => {
-      const st = T.rst ?? (AD ? 'Dihantar' : ''), bl = T.rbl || '';
-      const l = await call('rph.list', { status: st, bulan: bl });
-      $('#main').innerHTML = `<div class="bar"><h2>${AD ? 'Semakan RPH Guru' : 'RPH Saya'}</h2>${AD ? '' : '<button class="p" data-a="rpn">+ RPH Baharu daripada Bank</button>'}</div>
-        <p class="nt">${AD ? 'RPH yang dihantar oleh guru. Tekan <b>✅ Sahkan</b> jika lengkap, atau <b>↩ Pembetulan</b> dengan ulasan.' : 'Pilih RPH daripada <b>Bank RPH Sabah</b>, isi kelas, tarikh, masa, aktiviti dan refleksi, kemudian <b>Hantar</b> kepada pentadbir. RPH boleh dicetak dalam format A4.'}</p>
-        <div class="row"><select id="rst">${opt([['', 'Semua status'], 'Draf', 'Dihantar', 'Perlu Pembetulan', 'Disemak'], st)}</select><input type="month" id="rbl" value="${esc(bl)}"></div>`
-        + tbl([['tarikh', 'Tarikh', x => esc(fd2(x.tarikh))], ...(AD ? [['guru', 'Guru']] : []), ['subjek', 'Subjek', x => esc(x.subjek) + '<br><small>' + esc(x.kelas || 'Darjah ' + x.darjah) + '</small>'], ['tajuk', 'Tajuk', x => `<div dir="rtl" class="jw">${esc(x.tajuk)}</div>`], ['status', 'Status', x => chip(x.status) + (x.ulasan ? '<small>' + esc(x.ulasan) + '</small>' : '')]], l,
-          (x, i) => `<button data-a="rpc" data-i="${i}">🖨 Lihat</button>` + (AD ? (x.status !== 'Draf' ? ` <button class="p" data-a="rpk" data-i="${i}" data-s="Disemak">✅ Sahkan</button> <button data-a="rpk" data-i="${i}" data-s="Perlu Pembetulan">↩ Pembetulan</button>` : '')
-            : (x.status !== 'Disemak' ? ` <button data-a="rpt" data-i="${i}">✏️ Sunting</button> <button class="d" data-a="rpz" data-i="${i}">Padam</button>` : ` <button data-a="rpt" data-i="${i}" data-c="1">📄 Salin</button>`)));
-      $('#rst').onchange = e => { T.rst = e.target.value; rphSenarai(AD); };
-      $('#rbl').onchange = e => { T.rbl = e.target.value; rphSenarai(AD); };
-      ACT.rpc = d => rphCetak(l[d.i]);
-      ACT.rpt = d => rphEdit(d.c ? Object.assign({}, l[d.i], { id: '', status: '', ulasan: '', tarikh: td(), kuasai: '', tidakKuasai: '' }) : l[d.i]);
-      ACT.rpz = d => { if (!confirm('Padam RPH ini?')) return; go(async () => { await call('rph.del', { id: l[d.i].id }); toast('Dipadam'); rphSenarai(AD); }); };
-      ACT.rpk = d => { const x = l[d.i]; form((d.s === 'Disemak' ? '✅ Sahkan' : '↩ Pembetulan') + ' RPH — ' + esc(x.guru), [{ t: 'note', l: esc(x.subjek) + ' • ' + esc(fd2(x.tarikh)) }, { k: 'ulasan', l: d.s === 'Disemak' ? 'Ulasan (pilihan)' : 'Perkara yang perlu dibetulkan', t: 'textarea', v: '' }],
-        async o => { if (d.s !== 'Disemak' && !o.ulasan.trim()) throw new Error('Sila nyatakan perkara yang perlu dibetulkan'); await call('rph.semak', { id: x.id, status: d.s, ulasan: o.ulasan }); toast('RPH ' + (d.s === 'Disemak' ? 'disahkan' : 'dikembalikan kepada guru')); rphSenarai(AD); return true; }); };
-      ACT.rpn = () => { T.v = 'rphb'; show('rphb'); };
-    };
-    V.rphg = () => rphSenarai(false);
-    V.rphs = () => rphSenarai(true);
     /* ===== Rekod tahun lepas (sejarah murid) ===== */
     let SJ = { st: null, ex: [] };
     const sejHtml = (d, ex) => d.tahun.length ? d.tahun.map(y => {
@@ -1246,7 +1018,6 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         { g: 'Murid', i: 'murid', c: [['stu', 'Pelajar'], ['att', 'Kehadiran'], ['jkafa', 'Jadual KAFA']] },
         { g: 'Berhenti & Pindah', i: 'pindah', c: [['pdh', 'Permohonan Ibu Bapa'], ['sjl', 'Sijil Berhenti'], ['bhn', 'Surat Pindah Sekolah']] },
         { g: 'Pentaksiran', i: 'nilai', c: [['exam', 'Peperiksaan']] },
-        { g: 'RPH', i: 'rph', c: [['rphb', 'Bank RPH Sabah'], ['rphs', 'Semakan RPH Guru']] },
         { g: 'Kewangan', i: 'wang', c: [['kew', 'Ringkasan Kewangan'], ['bil', 'Yuran'], ['yrn', 'Senarai Yuran'], ['aging', 'Tunggakan'], ['pay', 'Bayaran'], ['wa', 'Peringatan WhatsApp']] },
         { g: 'Tetapan', i: 'set', c: [['kafa', 'Kelas KAFA'], ['cls', 'Tusyen'], ['skl', 'Maklumat Sekolah'], ['users', 'Pengguna'], ['ann', 'Pengumuman'], ['aud', 'Audit'], ['pdpa', 'Permohonan Data']] }
       ],
@@ -1254,7 +1025,6 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         { v: 'dash', l: 'Utama', i: 'home' },
         { g: 'Murid', i: 'murid', c: [['kafa', 'Kelas Saya'], ['stu', 'Murid Saya'], ['att', 'Kehadiran'], ['emg', 'Kecemasan'], ['sjl', 'Sijil Berhenti (Draf)']] },
         { g: 'Pentaksiran', i: 'nilai', c: [['exam', 'Peperiksaan']] },
-        { g: 'RPH', i: 'rph', c: [['rphg', 'RPH Saya'], ['rphb', 'Bank RPH Sabah']] },
         { g: 'Urusan Saya', i: 'guru', c: [['jdl', 'Jadual'], ['cuti', 'Cuti'], ['blj', 'Resit Pembelian'], ['pdpa', 'Data Saya']] },
         { g: 'Kewangan', i: 'wang', c: [['bil', 'Yuran'], ['yrn', 'Senarai Yuran']] }
       ],
@@ -1272,7 +1042,6 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       nilai: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/>',
       wang: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/>',
       set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
-      rph: '<path d="M4 4.5A1.5 1.5 0 015.5 3H19v15H5.5A1.5 1.5 0 004 19.5z"/><path d="M4 19.5A1.5 1.5 0 005.5 21H19v-3"/><path d="M8 7h7M8 11h5"/>',
       pindah: '<path d="M14 4h5v16h-5"/><path d="M3 12h11M10 8l4 4-4 4"/>',
       cv: '<path d="M6 9l6 6 6-6"/>'
     };
