@@ -247,6 +247,11 @@
     #regNama{text-transform:uppercase}
     .sj{margin-bottom:12px}.sj .gs{margin:8px 0}
 
+    /* ===== Sunting Senarai Yuran ===== */
+    .ye{padding:8px 10px;text-align:center;border-top:1px solid #f0dbe5}.ye button{font-size:13px;padding:6px 14px}
+    .yee table{width:100%;border-collapse:collapse;margin:4px 0 8px}.yee th{background:#5e1d42;color:#fff;font-size:12px;padding:7px 8px;text-align:left}.yee td{padding:4px;border-bottom:1px solid #f3e6ec}
+    .yee td:nth-child(2){width:120px}.yee td:nth-child(3){width:40px;text-align:center}.yee input{margin:0;padding:7px 8px}.yee tfoot td{font-weight:700;background:#fff8dc;padding:9px 8px}.yei-x{padding:4px 9px}
+    .yee-b{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
     /* ===== Maklumat pembayaran yuran (formal) ===== */
     .byr{background:#fff;border:1px solid #ead7c0;border-radius:12px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 10px #7a235010}
     .byr-h{background:#5e1d42;color:#fff;font-weight:700;letter-spacing:.08em;font-size:13px;padding:10px 16px}
@@ -1256,16 +1261,38 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     const HERO_G = '<svg class="hero2" viewBox="0 0 440 190" preserveAspectRatio="xMaxYMid meet"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0e3"/><stop offset="1" stop-color="#2cc7d4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cf9f"/><stop offset="1" stop-color="#dba66c"/></linearGradient></defs><g fill="none" stroke="#ffffff40" stroke-width="1.4"><path d="M0 160h90l22-34h70"/><path d="M60 186h110l26-40"/><path d="M300 30h60l24 30h56"/><path d="M330 186v-30l30-30h80"/></g><g fill="#ffd0e3"><circle cx="182" cy="126" r="3.5"/><circle cx="196" cy="146" r="3.5"/><circle cx="360" cy="30" r="3.5"/><circle cx="436" cy="60" r="3.5"/><circle cx="360" cy="126" r="3.5"/></g><g class="fl1"><rect x="120" y="44" width="190" height="112" rx="10" fill="#07261b" stroke="url(#g1)" stroke-width="3"/><rect x="132" y="56" width="166" height="88" rx="5" fill="#0d3b2a"/><g fill="url(#g1)"><rect x="146" y="106" width="16" height="30" rx="3"/><rect x="170" y="92" width="16" height="44" rx="3"/><rect x="194" y="98" width="16" height="38" rx="3"/><rect x="218" y="78" width="16" height="58" rx="3"/></g><path d="M146 100l24-16 24 6 24-20 24 8" fill="none" stroke="url(#g2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="274" cy="74" r="12" fill="#f2a3c4"/><path d="M268 74l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M96 160h238l-14 14H110z" fill="#0a3b2a" stroke="#ffd0e3" stroke-opacity=".5"/></g><g class="fl2"><rect x="334" y="70" width="86" height="54" rx="10" fill="#ffffff1c" stroke="#ffffff66"/><circle cx="354" cy="90" r="9" fill="url(#g2)"/><rect x="368" y="84" width="40" height="5" rx="2.5" fill="#ffffffaa"/><rect x="368" y="95" width="28" height="5" rx="2.5" fill="#ffffff66"/><rect x="346" y="108" width="62" height="6" rx="3" fill="#f2a3c4"/></g><g stroke="url(#g1)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M372 24a22 22 0 0 1 34 0"/><path d="M379 32a12 12 0 0 1 20 0"/></g><circle cx="389" cy="42" r="3" fill="#ffd0e3"/></svg>';
     const HERO_I = '<svg class="hero2" viewBox="0 0 440 190" preserveAspectRatio="xMaxYMid meet"><defs><linearGradient id="i1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd0e3"/><stop offset="1" stop-color="#2cc7d4"/></linearGradient><linearGradient id="i2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cf9f"/><stop offset="1" stop-color="#dba66c"/></linearGradient></defs><g fill="none" stroke="#ffffff40" stroke-width="1.4"><path d="M0 120h70l24-34h50"/><path d="M40 186h90l28-44"/><path d="M290 24h70l22 30h58"/><path d="M300 186l30-34h110"/></g><g fill="#ffd0e3"><circle cx="144" cy="86" r="3.5"/><circle cx="158" cy="142" r="3.5"/><circle cx="360" cy="24" r="3.5"/><circle cx="436" cy="54" r="3.5"/></g><g class="fl1"><rect x="150" y="20" width="126" height="158" rx="14" fill="#07261b" stroke="url(#i1)" stroke-width="3"/><rect x="162" y="38" width="102" height="122" rx="6" fill="#fff"/><rect x="162" y="38" width="102" height="22" rx="6" fill="#b83b6e"/><rect x="172" y="46" width="52" height="6" rx="3" fill="#fff"/><g fill="#cfe6d8"><rect x="172" y="70" width="82" height="6" rx="3"/><rect x="172" y="84" width="62" height="6" rx="3"/></g><g fill="url(#i1)"><rect x="174" y="132" width="14" height="18" rx="2"/><rect x="194" y="120" width="14" height="30" rx="2"/><rect x="214" y="108" width="14" height="42" rx="2"/><rect x="234" y="98" width="14" height="52" rx="2"/></g><circle cx="238" cy="78" r="10" fill="url(#i2)"/><path d="M233 78l4 4 7-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><g class="fl2"><path d="M338 56l38 12v32c0 24-17 38-38 46-21-8-38-22-38-46V68z" fill="url(#i1)"/><path d="M320 104l13 13 24-26" stroke="#07261b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g class="fl3"><circle cx="402" cy="112" r="22" fill="#ffffff1c" stroke="#ffffff66"/><path d="M402 100a9 9 0 0 1 9 9v7l3 4h-24l3-4v-7a9 9 0 0 1 9-9z" fill="url(#i2)"/><circle cx="415" cy="98" r="6" fill="#ff5d73"/></g><g stroke="url(#i1)" stroke-width="3" fill="none" stroke-linecap="round"><path d="M314 22a22 22 0 0 1 34 0"/><path d="M321 30a12 12 0 0 1 20 0"/></g><circle cx="331" cy="40" r="3" fill="#ffd0e3"/></svg>';
     /* ===== Senarai Yuran (ikut makluman rasmi SAR KAFA FELDA JENGKA 24) ===== */
-    const yuranHtml = (ringkas) => {
+    const yuranHtml = (sunting) => {
       const c = T.cfg, th = Y, l = c.yuran || [];
       return `<div class="yrp"><div class="yh1"><img src="${IMG.logo}" alt=""><div><h2>${esc(c.penuh || c.org)}</h2><b>MAKLUMAN SENARAI BAYARAN YURAN ${th}</b></div></div>
-        <div class="yg">${l.map(y => `<div class="yt"><div class="yth">TAHUN ${y.dj}</div><table><thead><tr><th>PERKARA</th><th>BAYARAN</th></tr></thead><tbody>${y.item.map(k => `<tr><td>${esc(k[0])}</td><td>${RM(k[1])}</td></tr>`).join('')}</tbody><tfoot><tr><td>JUMLAH</td><td>${RM(y.jumlah)}</td></tr></tfoot></table></div>`).join('')}</div>
+        <div class="yg">${l.map(y => `<div class="yt"><div class="yth">TAHUN ${y.dj}</div><table><thead><tr><th>PERKARA</th><th>BAYARAN</th></tr></thead><tbody>${y.item.map(k => `<tr><td>${esc(k[0])}</td><td>${RM(k[1])}</td></tr>`).join('')}</tbody><tfoot><tr><td>JUMLAH</td><td>${RM(y.jumlah)}</td></tr></tfoot></table>${sunting ? `<div class="ye noprint"><button data-a="yed" data-d="${y.dj}">✏️ Sunting Tahun ${y.dj}</button></div>` : ''}</div>`).join('')}</div>
         <p class="yn">${esc(c.yuranNota || '')}</p></div>`;
     };
     V.yrn = async () => {
-      $('#main').innerHTML = `<div class="bar"><h2>Senarai Yuran</h2><button class="p" data-a="yp">🖨 Cetak / Simpan PDF (A4)</button></div><p class="nt">Yuran sesi bagi setiap darjah. Bil yuran dijana oleh pentadbir mengikut darjah murid dan boleh dibayar penuh atau separuh-separuh.</p>${yuranHtml()}`;
+      const AD = T.u.peranan === 'Pentadbir';
+      T.cfg.yuran = await D('yuran.list'); // sentiasa senarai terkini (disunting pentadbir)
+      $('#main').innerHTML = `<div class="bar"><h2>Senarai Yuran</h2><button class="p" data-a="yp">🖨 Cetak / Simpan PDF (A4)</button></div><p class="nt">Yuran sesi bagi setiap darjah. Bil yuran dijana oleh pentadbir mengikut darjah murid dan boleh dibayar mengikut item.${AD ? ' Tekan <b>✏️ Sunting</b> untuk menukar item atau harga; jumlah dikira automatik.' : ''}</p>${yuranHtml(AD)}`;
+      ACT.yed = d => {
+        const dj = +d.d, y = T.cfg.yuran.find(x => x.dj === dj) || { item: [] };
+        const baris = k => `<tr><td><input class="yei-n" value="${esc(k[0])}" maxlength="60" placeholder="Nama item"></td><td><input class="yei-h" type="number" step="0.01" min="0" value="${k[1]}"></td><td><button type="button" class="d yei-x" title="Buang item">✕</button></td></tr>`;
+        form('Sunting Senarai Yuran — Tahun ' + dj, [
+          { t: 'html', l: `<div class="yee"><table><thead><tr><th>Perkara</th><th>Bayaran (RM)</th><th></th></tr></thead><tbody id="yeb">${y.item.map(baris).join('')}</tbody><tfoot><tr><td>JUMLAH</td><td id="yej">${RM(y.jumlah)}</td><td></td></tr></tfoot></table>
+            <div class="yee-b"><button type="button" id="yea">+ Tambah Item</button>${y.disunting ? '<button type="button" id="yer">↺ Kembali ke Senarai Asal</button>' : ''}</div></div>` },
+          { t: 'note', l: 'Perubahan dipaparkan kepada semua pengguna (pentadbir, guru & ibu bapa). Bil yuran ' + Y + ' Tahun ' + dj + ' yang <b>belum dijelaskan</b> dikemas kini mengikut jumlah baharu; bil yang telah disunting secara manual tidak diubah. Direkod dalam Audit.' }
+        ], async () => {
+          const item = [...document.querySelectorAll('#yeb tr')].map(r => [r.querySelector('.yei-n').value.trim(), +r.querySelector('.yei-h').value]).filter(k => k[0]);
+          if (!item.length) throw new Error('Sekurang-kurangnya satu item diperlukan');
+          if (item.some(k => !(k[1] >= 0))) throw new Error('Sila isi harga yang sah bagi setiap item');
+          simpan({ dj, item }); return false;
+        });
+        const kira = () => { $('#yej').textContent = RM([...document.querySelectorAll('#yeb .yei-h')].reduce((a, i) => a + (+i.value || 0), 0)); };
+        const pasang = () => document.querySelectorAll('#yeb tr').forEach(r => { r.querySelector('.yei-h').oninput = kira; r.querySelector('.yei-x').onclick = () => { r.remove(); kira(); }; });
+        const simpan = q => go(async () => { const x = await call('yuran.save', q); T.cfg.yuran = x.senarai; delete C[ck('yuran.list')]; $('#dlg').close(); toast('Senarai Yuran Tahun ' + dj + ' dikemas kini' + (x.bil ? ' • ' + x.bil + ' bil ' + x.tahun + ' dikemas kini' : '') + (x.langkau ? ' • ' + x.langkau + ' bil tidak diubah' : '')); V.yrn(); });
+        $('#yea').onclick = () => { $('#yeb').insertAdjacentHTML('beforeend', baris(['', 0])); pasang(); $('#yeb tr:last-child .yei-n').focus(); };
+        if ($('#yer')) $('#yer').onclick = () => { if (confirm('Kembalikan Senarai Yuran Tahun ' + dj + ' kepada senarai asal sistem?')) simpan({ dj, asal: true }); };
+        pasang();
+      };
     };
-    ACT.yp = () => info('', yuranHtml() + '<div class="bt noprint"><button class="p" onclick="print()">🖨 Cetak / Simpan PDF (A4)</button></div>', 1);
+    ACT.yp = () => info('', yuranHtml(false) + '<div class="bt noprint"><button class="p" onclick="print()">🖨 Cetak / Simpan PDF (A4)</button></div>', 1);
 
     /* ===== Sijil Berhenti Sekolah & Surat Berhenti Sekolah (dua dokumen berbeza; ikut templat Word) ===== */
     const kepalaSurat = () => { const c = T.cfg, e = esc; return `<div class="kpl"><img src="${IMG.kepala}" alt=""><div><b class="jw" dir="rtl">${e(c.namaJawi || '')}</b><b>${e(c.namaSurat || c.penuh)}</b><b>${e(String(c.alamat || '')).replace(/,\s*PAHANG/, ',<br>PAHANG')}</b><b>Tel: ${e(c.tel || '')}</b></div></div>`; };
@@ -1776,11 +1803,11 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       $('#main').innerHTML = `
         <div class="bar"><h2>Yuran</h2>${AD ? '<span><button class="p" data-a="bt">Jana Yuran Sesi</button> <button data-a="yp">🖨 Senarai Yuran</button> <button data-a="rm">Hantar Peringatan</button></span>' : ''}</div>
         <div class="row"><input id="fb" type="hidden" value=""><input id="fy" type="number" value="${Y}"><select id="fs">${opt([['', 'Semua status'], 'Belum Bayar', 'Separa', 'Menunggu Pengesahan', 'Sudah Bayar'], '')}</select><button class="p" id="ft">Tapis</button><button id="fx">CSV</button></div><div id="bo"></div><div id="tm"></div>`;
-      const c = [['pelajar', 'Pelajar'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah) + (x.status === 'Separa' ? '<br><small>dibayar ' + RM(x.dibayar) + '</small>' : '') + pcn(x) + kdi(x)], ['akhir', 'Akhir'], ['status', 'Status', x => chip(x.status)]];
+      const c = [['pelajar', 'Pelajar'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah) + (x.status === 'Separa' ? '<br><small>dibayar ' + RM(x.dibayar) + '</small>' : '') + (AD && x.catatan ? '<br><small title="' + esc(x.catatan) + '">✏️ disunting</small>' : '') + pcn(x) + kdi(x)], ['akhir', 'Akhir'], ['status', 'Status', x => chip(x.status)]];
       let r = [], cm = [];
       const ld = () => go(async () => {
         r = await D('bil.list', { bulan: $('#fb').value, tahun: $('#fy').value, status: $('#fs').value });
-        $('#bo').innerHTML = R === 'Ibu Bapa' ? bilKad(r) : tbl(c, r, (x, i) => (AD ? wa(x) : '') + (R !== 'Ibu Bapa' && (x.status === 'Belum Bayar' || x.status === 'Separa') ? `<button class="p" data-a="tn" data-i="${i}">Rekod Bayaran</button>` : '') + (R === 'Ibu Bapa' && x.status === 'Belum Bayar' ? `<button class="p" data-a="by" data-i="${i}">Bayar</button>` : '') + (R !== 'Guru' ? (x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">Resit ${esc(q.no)}</button>`).join('') : ''));
+        $('#bo').innerHTML = R === 'Ibu Bapa' ? bilKad(r) : tbl(c, r, (x, i) => (AD ? wa(x) + ` <button data-a="bed" data-i="${i}">✏️ Sunting</button>` + (x.resit && x.resit.length || x.status === 'Menunggu Pengesahan' ? '' : ` <button class="d" data-a="bdl" data-i="${i}">🗑 Padam</button>`) + ' ' : '') + (R !== 'Ibu Bapa' && (x.status === 'Belum Bayar' || x.status === 'Separa') ? `<button class="p" data-a="tn" data-i="${i}">Rekod Bayaran</button>` : '') + (R === 'Ibu Bapa' && x.status === 'Belum Bayar' ? `<button class="p" data-a="by" data-i="${i}">Bayar</button>` : '') + (R !== 'Guru' ? (x.resit || []).map(q => `<button data-a="rc" data-id="${q.id}">Resit ${esc(q.no)}</button>`).join('') : ''));
         if (R === 'Guru') {
           cm = await D('cash.list');
           $('#tm').innerHTML = cm.length ? '<h3 style="margin-top:22px">Rekod tunai saya</h3><p class="nt">Rekod berstatus Menunggu akan disahkan oleh pentadbir selepas wang diserahkan.</p>' + tbl([['tarikh', 'Tarikh'], ['pelajar', 'Pelajar'], ['bulan', 'Tempoh', tpm], ['jumlah', 'Jumlah', x => RM(x.jumlah) + (x.itemBayar && x.itemBayar.length ? '<br><small>' + x.itemBayar.map(esc).join(', ') + '</small>' : '')], ['status', 'Status', x => chip(x.status)], ['catatan', 'Catatan', x => esc(x.catatan || '')]], cm, (x, i) => x.status === 'Menunggu' ? `<button class="d" data-a="tc" data-i="${i}">Batal</button>` : '') : '';
@@ -1824,6 +1851,18 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
         });
         const pilih = itemPasang(b);
       };
+      ACT.bed = d => { const b = r[d.i];
+        form('Sunting Bil — ' + esc(b.pelajar), [
+          { t: 'note', l: esc(tpm(b)) + (b.dibayar > 0 ? ' • Telah dibayar: <b>' + RM(b.dibayar) + '</b>' : '') + (b.catatan ? '<br><small>' + esc(b.catatan) + '</small>' : '') },
+          { k: 'jumlah', l: 'Jumlah bil (RM)', t: 'number', v: b.jumlah, r: 1 },
+          ...(b.program === 'Tahunan' ? [{ k: 'darjah', l: 'Darjah (pecahan item ikut Senarai Yuran darjah ini)', t: 'select', o: [1, 2, 3, 4, 5].map(n => [n, 'Tahun ' + n]), v: b.darjah || '' }] : []),
+          { k: 'tahun', l: 'Tahun', t: 'number', v: b.tahun, r: 1 },
+          { k: 'akhir', l: 'Tarikh akhir bayaran', t: 'date', v: b.akhir, r: 1 },
+          { k: 'sebab', l: 'Sebab pembetulan (direkod dalam Audit)', t: 'textarea', r: 1 }
+        ], async o => { await call('bil.edit', Object.assign({ id: b.id }, o)); toast('Bil dikemas kini'); ld(); return true; }); };
+      ACT.bdl = d => { const b = r[d.i];
+        form('Padam Bil', [{ t: 'note', l: 'Padam bil <b>' + esc(tpm(b)) + '</b> (' + RM(b.jumlah) + ') bagi <b>' + esc(b.pelajar) + '</b>? Tindakan ini tidak boleh dibatalkan dan direkod dalam Audit.' }, { k: 'sebab', l: 'Sebab pemadaman', t: 'textarea', r: 1 }],
+          async o => { await call('bil.del', { id: b.id, sebab: o.sebab }); toast('Bil dipadam'); ld(); return true; }); };
       ACT.tc = d => go(async () => { await call('cash.cancel', { id: cm[d.i].id }); toast('Rekod dibatalkan'); ld(); });
       ACT.rm = () => go(async () => toast((await call('rem.run')) + ' e-mel dihantar'));
       ld();
