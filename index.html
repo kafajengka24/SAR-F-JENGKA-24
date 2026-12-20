@@ -90,7 +90,8 @@
     dialog { border: 0; border-radius: 14px; padding: 18px; width: min(460px, 94vw); box-shadow: 0 8px 40px #0006; }
     dialog::backdrop { background: #0006; }
     .bt { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
-    .nt { background: #fff8dc; padding: 8px; border-radius: 8px; font-size: 13px; }
+    .nt { background: #fff9e6; color: #4a3b22; border: 1px solid #f1dfb2; border-left: 4px solid #d9a441; padding: 10px 14px; border-radius: 8px; font-size: 13.5px; line-height: 1.6; margin: 10px 0 14px; text-align: left; }
+    .nt b { color: #3a2c12; } .bar + .nt { margin-top: 4px; } dialog .nt { margin: 6px 0 12px; } .nt + .nt { margin-top: -6px; }
     #toast {
       position: fixed;
       left: 50%;
@@ -242,7 +243,7 @@
     @page{size:A4 portrait;margin:0}
     @media print{html,body{height:auto;overflow:visible;margin:0;background:#fff!important}.ex4{height:296mm!important;overflow:hidden;break-inside:avoid;page-break-after:avoid}}
     /* ===== Nota HURUF BESAR ===== */
-    .nota{font-size:11px;font-weight:700;color:#7a5b00;background:#fff8dc;border-left:3px solid #dba66c;padding:6px 8px;border-radius:6px;margin:6px 0;letter-spacing:.2px;text-transform:uppercase}
+    .nota{font-size:12px;font-weight:700;color:#4a3b22;background:#fff9e6;border:1px solid #f1dfb2;border-left:4px solid #d9a441;padding:8px 12px;border-radius:8px;margin:6px 0 12px;letter-spacing:.3px;line-height:1.5;text-transform:uppercase}
     #regNama{text-transform:uppercase}
     .sj{margin-bottom:12px}.sj .gs{margin:8px 0}
 
@@ -1651,7 +1652,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       ACT.ca = () => form('Tambah Kelas Tusyen', f(), sv(''));
       ACT.ce = d => form('Sunting Kelas Tusyen', f(r[d.i]), sv(r[d.i].id));
       ACT.um = d => { const c = r[d.i]; urusMurid('kelas', c, 'kelasMengaji', s, Object.fromEntries(r.map(x => [x.id, x.nama]))); };
-      $('#main').innerHTML = `<div class="bar"><h2>Kelas Tusyen</h2><button class="p" data-a="ca">+ Tambah</button></div><p class="nt">Tusyen <b>tidak dikenakan yuran</b> dan hanya digunakan untuk <b>mengambil kehadiran</b>. Admin menetapkan guru bagi setiap kelas dan meletakkan murid menggunakan <b>Urus murid</b>.</p>${gr.length ? '' : '<p class="nt">⚠ Belum ada akaun Guru. Cipta di tab Pengguna dahulu supaya kelas boleh dicipta.</p>'}` +
+      $('#main').innerHTML = `<div class="bar"><h2>Kelas Tusyen</h2><button class="p" data-a="ca">+ Tambah</button></div>${gr.length ? '' : '<p class="nt">⚠ Belum ada akaun Guru. Cipta di tab Pengguna dahulu supaya kelas boleh dicipta.</p>'}` +
         tbl([['nama', 'Kelas'], ['guru', 'Guru'], ['jadual', 'Jadual'], ['murid', 'Murid']], r, (x, i) => `<button data-a="um" data-i="${i}">Urus murid</button><button data-a="ce" data-i="${i}">Sunting</button>`);
     };
     V.att = async () => {
@@ -1911,7 +1912,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
       const AD = T.u.peranan === 'Pentadbir', [k, s] = await Promise.all([D('kafa.list'), D('stu.list')]);
       const mine = AD ? k : k.filter(x => x.guruId === T.u.id), tanpa = AD ? s.filter(x => x.aktif === 'Ya' && !x.kelasKafa).length : 0;
       const kad = c => `<div class="kc"><div class="gt"><b>${esc(c.nama)}</b><span class="c ok">${c.murid} murid</span></div><p>${c.guru ? '👤 ' + esc(c.guru) : '<i>Guru kelas belum ditetapkan</i>'}</p><div class="gbt"><button data-a="kr" data-id="${c.id}">Senarai murid</button>${AD ? `<button data-a="ku" data-id="${c.id}">Urus murid</button><button data-a="kg" data-id="${c.id}">Guru kelas</button>` : ''}${c.dj <= 5 ? '<button data-a="go" data-v="exam">Peperiksaan</button>' : ''}</div></div>`;
-      $('#main').innerHTML = `<div class="bar"><h2>${AD ? 'Kelas KAFA' : 'Kelas KAFA Saya'}</h2>${AD ? '<span><button data-a="nk">⬆ Naik Kelas</button> <button data-a="bt">Jana Yuran Sesi</button></span>' : ''}</div>${AD && tanpa ? `<p class="nt">⚠ ${tanpa} murid aktif belum ditempatkan di kelas KAFA. Gunakan <b>Urus murid</b> pada kelas yang berkenaan.</p>` : ''}<p class="nt">Darjah 1 hingga 5, setiap darjah mempunyai satu kelas: Cemerlang. Yuran sesi ikut darjah (lihat <b>Senarai Yuran</b>), boleh dibayar separuh-separuh. Peperiksaan Pertengahan &amp; Akhir Tahun Darjah 1-4; Percubaan UPKK Darjah 5.</p>` +
+      $('#main').innerHTML = `<div class="bar"><h2>${AD ? 'Kelas KAFA' : 'Kelas KAFA Saya'}</h2>${AD ? '<span><button data-a="nk">⬆ Naik Kelas</button> <button data-a="bt">Jana Yuran Sesi</button></span>' : ''}</div>${AD && tanpa ? `<p class="nt">⚠ ${tanpa} murid aktif belum ditempatkan di kelas KAFA. Gunakan <b>Urus murid</b> pada kelas yang berkenaan.</p>` : ''}` +
         (mine.length ? [1, 2, 3, 4, 5].map(n => { const a = mine.filter(c => c.dj === n); return a.length ? `<h3>Darjah ${n}</h3><div class="kg">${a.map(kad).join('')}</div>` : ''; }).join('') : '<p class="em">Anda belum ditetapkan sebagai guru kelas KAFA. Sila hubungi pentadbir.</p>');
     };
     /* ===== Peperiksaan: Pertengahan Tahun (D1-4), Akhir Tahun (D1-4), Percubaan UPKK (D5) ===== */
