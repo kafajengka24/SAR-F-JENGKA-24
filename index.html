@@ -1689,7 +1689,7 @@ document.body.classList.toggle('as', !/[?&]gaya=asal\b/.test(location.search)); 
     const Bk = (v, l, id) => `<button data-a="go" data-v="${v}" data-kid="${id}">${l}</button>`;
     const kidPage = async (judul, tombol, render) => {
       const s = await D('stu.list');
-      $('#main').innerHTML = `<div class="bar"><h2>${judul}</h2>${tombol || ''}</div>` + (s.length ? `<div class="row"><select id="ps">${opt(s.map(x => [x.id, x.nama]), T.kid)}</select></div><div id="po"></div>` : '<div class="em">' + KOSONG + '<p>Belum ada anak didaftarkan.<br>Tekan <b>+ Daftar Anak</b> untuk bermula.</p></div><button class="p" data-a="da">+ Daftar Anak</button>');
+      $('#main').innerHTML = `<div class="bar"><h2>${judul}</h2>${tombol || ''}</div>` + (s.length ? `<div class="row"><select id="ps">${opt(s.map(x => [x.id, x.nama]), T.kid)}</select></div><div id="po"></div>` : '<div class="em">' + KOSONG + '<p>Belum ada anak didaftarkan.<br>Tekan <b>+ Daftar Anak</b> untuk bermula.</p></div>' + (tombol ? '' : '<button class="p" data-a="da">+ Daftar Anak</button>'));
       if (!s.length) return;
       const ld = () => go(async () => { const st = s.find(x => x.id === $('#ps').value); if (!st) return; T.kid = st.id; await render(st, ld, s); });
       $('#ps').onchange = ld; ld();
